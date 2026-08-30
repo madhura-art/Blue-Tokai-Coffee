@@ -1,0 +1,1467 @@
+/* ==========================================================================
+   BLUE TOKAI COFFEE ROASTERS - Comprehensive Section Styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Section 6: Story Section ("EVERY CUP HAS A JOURNEY.")
+   ========================================================================== */
+.story-section {
+  position: relative;
+  background-color: var(--color-primary-blue);
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6.5rem);
+}
+
+.story-images-composition {
+  position: relative;
+  min-height: 520px;
+}
+
+.story-img-main {
+  position: relative;
+  width: 82%;
+  height: 440px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  z-index: 2;
+  transform-origin: center;
+}
+
+.story-img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.story-img-main:hover img {
+  transform: scale(1.05);
+}
+
+.story-img-floating {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 320px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 4px solid var(--color-cream);
+  z-index: 3;
+}
+
+.story-img-floating img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.story-img-floating:hover img {
+  transform: scale(1.06);
+}
+
+.story-badge-card {
+  position: absolute;
+  top: 10%;
+  left: -20px;
+  background: var(--bg-cream-glass);
+  backdrop-filter: blur(16px);
+  padding: 1.25rem 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass-light);
+  box-shadow: var(--shadow-soft);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.story-badge-icon {
+  font-size: 1.5rem;
+  color: var(--color-caramel);
+}
+
+.story-badge-num {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-coffee-deep);
+  line-height: 1;
+}
+
+.story-badge-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(58, 36, 27, 0.7);
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.story-lead-text {
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: var(--color-coffee-deep);
+  margin-bottom: var(--space-md);
+}
+
+.story-features-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  width: 100%;
+}
+
+.story-feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.story-feature-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-coffee-deep);
+}
+
+.story-feature-desc {
+  font-size: 0.82rem;
+  color: rgba(58, 36, 27, 0.75);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Section 7: Scroll-Based Journey ("FROM BEAN TO BREW")
+   ========================================================================== */
+.journey-section {
+  position: relative;
+  background-color: var(--color-cream);
+  overflow: hidden;
+}
+
+.journey-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-xl) auto;
+}
+
+/* Progress Tracker Bar */
+.journey-progress-wrap {
+  position: relative;
+  max-width: 800px;
+  height: 4px;
+  background: rgba(58, 36, 27, 0.12);
+  border-radius: var(--radius-pill);
+  margin: 0 auto 3.5rem auto;
+}
+
+.journey-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--color-caramel), var(--color-coffee-deep));
+  border-radius: var(--radius-pill);
+  transition: width 0.4s var(--ease-smooth);
+}
+
+.journey-bean-tracker {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  background: var(--color-cream);
+  border: 2px solid var(--color-coffee-deep);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(58, 36, 27, 0.2);
+  transition: left 0.4s var(--ease-smooth);
+}
+
+/* Horizontal Track Container (Driven by GSAP ScrollTrigger on Desktop) */
+.journey-horizontal-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.journey-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  padding: 1rem var(--container-pad);
+  will-change: transform;
+}
+
+.journey-card {
+  width: 380px;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(58, 36, 27, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth);
+}
+
+.journey-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.journey-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.journey-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.journey-card:hover .journey-card-img-wrap img {
+  transform: scale(1.08);
+}
+
+.journey-step-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.journey-card-body {
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.journey-step-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-coffee-deep);
+  margin-bottom: 0.65rem;
+}
+
+.journey-card-desc {
+  font-size: 0.88rem;
+  color: rgba(58, 36, 27, 0.75);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.journey-meta-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.journey-meta-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  background: var(--color-sky-blue);
+  color: var(--color-coffee-deep);
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Section 8: Roasting Section ("FROM GREEN TO GOLDEN")
+   ========================================================================== */
+.roasting-section {
+  position: relative;
+  background-color: var(--color-sky-blue);
+  overflow: hidden;
+}
+
+.roasting-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.roasting-stage-nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.roast-step-btn {
+  padding: 0.65rem 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border-coffee-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-coffee-deep);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.roast-step-btn.active {
+  background: var(--color-coffee-deep);
+  color: var(--color-cream);
+  box-shadow: 0 6px 18px rgba(58, 36, 27, 0.2);
+}
+
+/* Roasting Visual Chamber */
+.roasting-chamber {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 460px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8EC 0%, #DCEFF4 70%, #B9DCE8 100%);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-medium), inset 0 0 60px rgba(185, 130, 82, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Roasting Heat Wave Aura */
+.heat-aura {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 130, 82, 0.25) 0%, transparent 70%);
+  animation: heatPulse 3s infinite ease-in-out;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+
+@keyframes heatPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.12); opacity: 0.8; }
+}
+
+/* Bean Interactive Visual (Procedural SVG with Interactive Filters) */
+.roast-bean-model {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.bean-svg-body {
+  width: 100%;
+  height: 100%;
+  transition: fill 0.8s var(--ease-smooth), filter 0.8s var(--ease-smooth);
+}
+
+/* Roasting Sensor Telemetry HUD */
+.roast-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.telemetry-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+.telemetry-val {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-coffee-deep);
+}
+
+.telemetry-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(58, 36, 27, 0.65);
+}
+
+/* Roasting Range Slider */
+.roast-slider-wrap {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.roast-slider {
+  width: 100%;
+  height: 6px;
+  background: rgba(58, 36, 27, 0.15);
+  border-radius: var(--radius-pill);
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.roast-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-caramel);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.roast-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Section 9: Coffee Menu
+   ========================================================================== */
+.menu-section {
+  position: relative;
+  background-color: var(--color-primary-blue);
+}
+
+.menu-header-wrap {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.menu-category-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+.menu-tab-btn {
+  padding: 0.65rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--color-coffee-deep);
+  border: 1px solid var(--border-coffee-subtle);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.menu-tab-btn.active, .menu-tab-btn:hover {
+  background: var(--color-coffee-deep);
+  color: var(--color-cream);
+  box-shadow: 0 6px 20px rgba(58, 36, 27, 0.18);
+}
+
+.menu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.menu-item-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-base) var(--ease-smooth), box-shadow var(--duration-base) var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item-card.card-cream {
+  background: var(--color-cream);
+  border: 1px solid rgba(58, 36, 27, 0.06);
+}
+
+.menu-item-card.card-blue {
+  background: var(--color-sky-blue);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.menu-item-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.menu-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.menu-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-smooth);
+}
+
+.menu-item-card:hover .menu-card-img-wrap img {
+  transform: scale(1.08);
+}
+
+.menu-price-tag {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.menu-card-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.menu-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-coffee-deep);
+  margin-bottom: 0.5rem;
+}
+
+.menu-item-desc {
+  font-size: 0.85rem;
+  color: rgba(58, 36, 27, 0.72);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.menu-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(58, 36, 27, 0.08);
+}
+
+.menu-tags-list {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-caramel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menu-add-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-coffee-deep);
+  color: var(--color-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.menu-item-card:hover .menu-add-btn {
+  background: var(--color-caramel);
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Section 10: Featured Coffee ("MEET YOUR MORNING RITUAL")
+   ========================================================================== */
+.featured-section {
+  position: relative;
+  background-color: var(--color-cream);
+  overflow: hidden;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+.featured-visual-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featured-img-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 520px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+}
+
+.featured-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay Steam Effect on Featured Cup */
+.featured-steam {
+  position: absolute;
+  top: 15%;
+  left: 30%;
+  width: 140px;
+  height: 180px;
+  pointer-events: none;
+}
+
+.featured-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tasting-notes-row {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.tasting-pill {
+  padding: 0.45rem 1rem;
+  background: rgba(185, 130, 82, 0.12);
+  border: 1px solid var(--border-caramel-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-coffee-deep);
+  letter-spacing: 0.04em;
+}
+
+.estate-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.estate-metric-item {
+  border-left: 2px solid var(--color-caramel);
+  padding-left: 1rem;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(58, 36, 27, 0.6);
+}
+
+.metric-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-coffee-deep);
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Section 11: Cold Coffee Section ("COOLER. SMOOTHER.")
+   ========================================================================== */
+.cold-coffee-section {
+  position: relative;
+  background: radial-gradient(circle at 60% 50%, #DCEFF4 0%, #B9DCE8 70%, #A4CBD9 100%);
+  overflow: hidden;
+}
+
+.cold-coffee-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6.5rem);
+}
+
+/* Cold Brew Glass Animation Simulation */
+.cold-glass-stage {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  perspective: 1000px;
+}
+
+.cold-tumbler {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 12px 12px 38px 38px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(220, 239, 244, 0.2) 60%, rgba(255, 255, 255, 0.4) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 65px rgba(58, 36, 27, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cold-coffee-liquid {
+  position: relative;
+  width: 100%;
+  height: 80%;
+  background: linear-gradient(180deg, rgba(185, 130, 82, 0.85) 0%, #3A241B 40%, #211612 100%);
+  border-radius: 0 0 36px 36px;
+  overflow: hidden;
+}
+
+/* Floating Bobbing Ice Cubes */
+.ice-cube {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15), inset 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.ice-1 {
+  width: 64px;
+  height: 64px;
+  top: 15px;
+  left: 28px;
+  transform: rotate(18deg);
+  animation: iceBob1 4.5s infinite ease-in-out;
+}
+
+.ice-2 {
+  width: 58px;
+  height: 58px;
+  top: 35px;
+  right: 32px;
+  transform: rotate(-14deg);
+  animation: iceBob2 5s infinite ease-in-out 0.8s;
+}
+
+.ice-3 {
+  width: 48px;
+  height: 48px;
+  top: 110px;
+  left: 65px;
+  transform: rotate(32deg);
+  animation: iceBob1 6s infinite ease-in-out 1.5s;
+}
+
+@keyframes iceBob1 {
+  0%, 100% { transform: translateY(0) rotate(18deg); }
+  50% { transform: translateY(-10px) rotate(24deg); }
+}
+
+@keyframes iceBob2 {
+  0%, 100% { transform: translateY(0) rotate(-14deg); }
+  50% { transform: translateY(-12px) rotate(-8deg); }
+}
+
+/* Condensation Droplets Running Down Glass */
+.condensation-drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.cond-drop {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cond-1 { width: 6px; height: 8px; top: 30%; left: 18%; animation: trickleDown 7s infinite linear; }
+.cond-2 { width: 4px; height: 7px; top: 45%; right: 22%; animation: trickleDown 9s infinite linear 2s; }
+.cond-3 { width: 5px; height: 9px; top: 20%; right: 35%; animation: trickleDown 8s infinite linear 4s; }
+
+@keyframes trickleDown {
+  0% { transform: translateY(0); opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(120px); opacity: 0; }
+}
+
+/* Cold Brew Flavor Switchers */
+.cold-flavor-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.flavor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.flavor-row:hover, .flavor-row.active {
+  background: var(--color-cream);
+  border-color: var(--color-caramel);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   Section 12: Café Experience ("YOUR NEXT CUP IS CLOSER THAN YOU THINK.")
+   ========================================================================== */
+.cafe-section {
+  position: relative;
+  background-color: var(--color-cream);
+}
+
+.cafe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6.5rem);
+}
+
+.cafe-details-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: 2.8rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(58, 36, 27, 0.06);
+}
+
+.cafe-loc-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  color: var(--color-coffee-deep);
+  margin-bottom: 0.5rem;
+}
+
+.cafe-address {
+  font-size: 0.95rem;
+  color: rgba(58, 36, 27, 0.75);
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
+}
+
+.cafe-hours-box {
+  background: var(--color-sky-blue);
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.85rem;
+}
+
+.cafe-amenities {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.amenity-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  background: rgba(58, 36, 27, 0.05);
+  border-radius: var(--radius-pill);
+  color: var(--color-coffee-deep);
+}
+
+/* Stylized Minimal Radar Map */
+.cafe-map-container {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-espresso);
+  box-shadow: var(--shadow-elevated);
+}
+
+.minimal-map-canvas {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 60% 40%, #3A241B 0%, #211612 80%);
+  position: relative;
+}
+
+/* Pulsing Radar Pin */
+.radar-pin-wrap {
+  position: absolute;
+  top: 48%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.radar-beacon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(185, 130, 82, 0.3);
+  animation: radarPing 2.4s infinite ease-out;
+}
+
+.radar-beacon-2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes radarPing {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.map-pin-core {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: var(--color-caramel);
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--color-caramel);
+  z-index: 2;
+}
+
+.map-pin-label {
+  margin-top: 8px;
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Section 13: Customer Reviews ("GOOD COFFEE. GOOD STORIES.")
+   ========================================================================== */
+.reviews-section {
+  position: relative;
+  background-color: var(--color-primary-blue);
+  overflow: hidden;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: var(--space-xl);
+}
+
+.review-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  padding: 2.2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--duration-base) var(--ease-smooth);
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  background: var(--color-cream);
+}
+
+.review-stars {
+  color: var(--color-caramel);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+
+.review-quote {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-coffee-deep);
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.reviewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.reviewer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-caramel);
+}
+
+.reviewer-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-coffee-deep);
+}
+
+.reviewer-tag {
+  font-size: 0.72rem;
+  color: rgba(58, 36, 27, 0.6);
+}
+
+/* ==========================================================================
+   Section 14: Coffee Gallery
+   ========================================================================== */
+.gallery-section {
+  position: relative;
+  background-color: var(--color-cream);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 240px;
+  gap: 1.5rem;
+  margin-top: var(--space-xl);
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item-1 { grid-column: span 5; grid-row: span 2; }
+.gallery-item-2 { grid-column: span 4; grid-row: span 1; }
+.gallery-item-3 { grid-column: span 3; grid-row: span 1; }
+.gallery-item-4 { grid-column: span 3; grid-row: span 1; }
+.gallery-item-5 { grid-column: span 4; grid-row: span 1; }
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(33, 22, 18, 0.75) 0%, rgba(33, 22, 18, 0.2) 60%, rgba(33, 22, 18, 0) 100%);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-badge {
+  color: var(--color-cream);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid rgba(255, 248, 236, 0.65);
+  border-radius: var(--radius-pill);
+  background: rgba(33, 22, 18, 0.4);
+  backdrop-filter: blur(8px);
+  transform: translateY(8px);
+  transition: transform 0.35s var(--ease-smooth), background-color 0.25s ease;
+}
+
+.gallery-item:hover .gallery-badge {
+  transform: translateY(0);
+}
+
+.gallery-badge:hover {
+  background: var(--color-caramel);
+  border-color: var(--color-caramel);
+}
+
+/* ==========================================================================
+   Gallery Lightbox Modal Dialog
+   ========================================================================== */
+.gallery-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 12, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: var(--z-modal);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: opacity 0.35s var(--ease-smooth), visibility 0.35s ease;
+}
+
+.gallery-lightbox-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.gallery-lightbox-backdrop.active .lightbox-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.lightbox-content {
+  position: relative;
+  width: 100%;
+  background: var(--color-espresso);
+  border: 1px solid rgba(255, 248, 236, 0.15);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), var(--shadow-coffee-glow);
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: min(60vh, 520px);
+  background: #0f0a08;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.4s var(--ease-smooth);
+  opacity: 1;
+}
+
+.lightbox-img.fade-out {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.lightbox-meta {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(180deg, rgba(33, 22, 18, 0.98) 0%, rgba(20, 14, 11, 1) 100%);
+  border-top: 1px solid rgba(255, 248, 236, 0.08);
+}
+
+.lightbox-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.lightbox-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-caramel-light);
+  background: rgba(185, 130, 82, 0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(185, 130, 82, 0.3);
+}
+
+.lightbox-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 236, 0.5);
+}
+
+.lightbox-title {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  color: var(--color-cream);
+  margin-bottom: 0.4rem;
+}
+
+.lightbox-caption {
+  font-size: 0.88rem;
+  color: rgba(255, 248, 236, 0.75);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Lightbox Navigation & Close Buttons */
+.lightbox-close-btn,
+.lightbox-nav-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(33, 22, 18, 0.75);
+  border: 1px solid rgba(255, 248, 236, 0.25);
+  color: var(--color-cream);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.lightbox-close-btn {
+  top: -16px;
+  right: -16px;
+}
+
+.lightbox-close-btn:hover {
+  background: var(--color-caramel);
+  border-color: var(--color-caramel);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.lightbox-prev-btn {
+  left: -24px;
+  top: 45%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next-btn {
+  right: -24px;
+  top: 45%;
+  transform: translateY(-50%);
+}
+
+.lightbox-nav-btn:hover {
+  background: var(--color-caramel);
+  border-color: var(--color-caramel);
+  transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .lightbox-close-btn {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .lightbox-prev-btn {
+    left: 8px;
+    top: 40%;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-next-btn {
+    right: 8px;
+    top: 40%;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-img-wrapper {
+    height: 42vh;
+  }
+
+  .lightbox-meta {
+    padding: 1.25rem 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   Section 15: Grand Finale WOW Moment ("TAKE A MOMENT. TAKE A SIP.")
+   ========================================================================== */
+.finale-section {
+  position: relative;
+  background-color: var(--color-espresso);
+  color: var(--color-cream);
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(6rem, 10vw, 10rem) 0;
+}
+
+.finale-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(185, 130, 82, 0.22) 0%, rgba(58, 36, 27, 0.4) 50%, transparent 75%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.finale-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.finale-cup-stage {
+  position: relative;
+  width: 220px;
+  height: 240px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.finale-cup-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 42px 42px;
+  background: linear-gradient(135deg, rgba(255, 248, 236, 0.2) 0%, rgba(185, 220, 232, 0.08) 50%, rgba(255, 248, 236, 0.15) 100%);
+  border: 1.5px solid rgba(255, 248, 236, 0.35);
+  box-shadow: 0 0 50px rgba(185, 130, 82, 0.35), inset 0 0 20px rgba(255, 248, 236, 0.2);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.finale-liquid {
+  width: 100%;
+  height: 65%;
+  background: linear-gradient(180deg, #B98252 0%, #3A241B 60%, #211612 100%);
+  box-shadow: inset 0 4px 15px rgba(255, 235, 205, 0.3);
+}
+
+.finale-pour-stream {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 120px;
+  background: linear-gradient(to right, #3A241B, #B98252, #3A241B);
+  border-radius: 4px;
+  animation: streamFlow 0.6s infinite linear;
+}
+
+.finale-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  color: var(--color-cream);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.finale-subtitle {
+  font-size: var(--text-lg);
+  color: rgba(255, 248, 236, 0.75);
+  margin-bottom: 2.5rem;
+}

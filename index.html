@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLUE TOKAI COFFEE ROASTERS | Morning Blue × Roasted Coffee Concept</title>
+  <meta name="description" content="An original unofficial cinematic café redesign concept for Blue Tokai Coffee Roasters. Crafted slowly, served beautifully.">
+  <meta name="theme-color" content="#B9DCE8">
+
+  <!-- Google Fonts: Playfair Display & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Core Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/coffee-hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon / Brand Submark -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%233A241B'/><path d='M35,30 Q50,15 65,30 Q80,55 50,75 Q20,55 35,30 Z' fill='%23B98252'/><path d='M50,30 Q50,55 50,75' stroke='%23FFF8EC' stroke-width='4' fill='none'/></svg>">
+</head>
+<body>
+
+  <!-- Film & Paper Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom Cursor (Desktop Only) -->
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" aria-hidden="true">
+    <span class="cursor-text"></span>
+  </div>
+
+  <!-- ==========================================================================
+       SVG Filters & Linear Gradients Definition (Reusable)
+       ========================================================================== -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="steamGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#FFF8EC" stop-opacity="0.85" />
+        <stop offset="50%" stop-color="#DCEFF4" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ==========================================================================
+       Header & Floating Navigation
+       ========================================================================== -->
+  <header class="site-header" id="mainHeader">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo-link" aria-label="Blue Tokai Coffee Roasters Home">
+        <span class="brand-title">BLUE TOKAI</span>
+        <span class="brand-sub">COFFEE ROASTERS</span>
+      </a>
+
+      <nav class="nav-nav" aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#story" class="nav-link">OUR STORY</a></li>
+          <li><a href="#journey" class="nav-link">OUR COFFEE</a></li>
+          <li><a href="#roasting" class="nav-link">ROASTERY</a></li>
+          <li><a href="#menu" class="nav-link">MENU</a></li>
+          <li><a href="#cafes" class="nav-link">CAFÉS</a></li>
+          <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm btn-quick-order" id="shopCoffeeBtn">
+          SHOP COFFEE
+        </button>
+        <button class="menu-toggle" aria-label="Toggle navigation menu" id="menuToggleBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+      <li><a href="#story" class="mobile-nav-link">Our Story</a></li>
+      <li><a href="#journey" class="mobile-nav-link">Our Coffee</a></li>
+      <li><a href="#roasting" class="mobile-nav-link">The Roastery</a></li>
+      <li><a href="#menu" class="mobile-nav-link">Menu & Brews</a></li>
+      <li><a href="#cold-coffee" class="mobile-nav-link">Cold Brew</a></li>
+      <li><a href="#cafes" class="mobile-nav-link">Find a Café</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ==========================================================================
+       Site Main Wrapper
+       ========================================================================== -->
+  <div class="site-wrapper">
+
+    <!-- ==========================================================================
+         Section 1-4: HERO SECTION (Cinematic Pouring Coffee & Steam Simulation)
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-ambient-bg" aria-hidden="true"></div>
+
+      <!-- Floating Coffee Beans (Parallax Layers) -->
+      <div class="floating-beans-container" aria-hidden="true">
+        <svg class="float-bean bean-1" viewBox="0 0 50 70">
+          <ellipse cx="25" cy="35" rx="20" ry="30" fill="#3A241B" />
+          <path d="M25,12 Q29,35 25,58" stroke="#B98252" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </svg>
+        <svg class="float-bean bean-2" viewBox="0 0 50 70">
+          <ellipse cx="25" cy="35" rx="20" ry="30" fill="#211612" />
+          <path d="M25,12 Q21,35 25,58" stroke="#D4A373" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+        <svg class="float-bean bean-3" viewBox="0 0 50 70">
+          <ellipse cx="25" cy="35" rx="20" ry="30" fill="#3A241B" />
+          <path d="M25,12 Q28,35 25,58" stroke="#B98252" stroke-width="4" fill="none" stroke-linecap="round" />
+        </svg>
+        <svg class="float-bean bean-4" viewBox="0 0 50 70">
+          <ellipse cx="25" cy="35" rx="20" ry="30" fill="#5A3728" />
+          <path d="M25,12 Q22,35 25,58" stroke="#FFF8EC" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        </svg>
+        <svg class="float-bean bean-5" viewBox="0 0 50 70">
+          <ellipse cx="25" cy="35" rx="20" ry="30" fill="#211612" />
+          <path d="M25,12 Q27,35 25,58" stroke="#B98252" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Hero Text Column -->
+          <div class="hero-text-content">
+            <div class="hero-badge-wrap">
+              <span class="badge-tag">
+                <span class="badge-dot"></span>
+                BLUE TOKAI COFFEE ROASTERS
+              </span>
+            </div>
+
+            <h1 class="hero-headline">
+              CRAFTED SLOWLY.<br>
+              SERVED BEAUTIFULLY.
+            </h1>
+
+            <p class="hero-description">
+              From carefully sourced beans to the ritual of your everyday cup. Experience India’s finest single-origin estate coffees roasted to absolute perfection.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#menu" class="btn btn-primary" id="heroExploreBtn">
+                EXPLORE COFFEE
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#cafes" class="btn btn-secondary" id="heroFindCafeBtn">
+                FIND A CAFÉ
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Column: LIVE CINEMATIC COFFEE POURING RIG -->
+          <div class="hero-visual-stage">
+            <div class="coffee-rig-container" id="heroCoffeeRig">
+              
+              <!-- Ambient Base Glow & Shadow -->
+              <div class="cup-platform-glow" aria-hidden="true"></div>
+
+              <!-- Continuous Coffee Stream Flow -->
+              <div class="pouring-stream-wrap" aria-hidden="true">
+                <div class="coffee-stream"></div>
+              </div>
+
+              <!-- Splash Droplets at Contact Point -->
+              <div class="splash-droplets" aria-hidden="true">
+                <div class="droplet droplet-1"></div>
+                <div class="droplet droplet-2"></div>
+                <div class="droplet droplet-3"></div>
+              </div>
+
+              <!-- 3-Tier Multi-Layer Rising Steam Generator -->
+              <svg class="steam-generator" viewBox="0 0 200 300" aria-hidden="true">
+                <path class="steam-path steam-layer-1" d="M100,280 Q85,210 115,140 T90,30" />
+                <path class="steam-path steam-layer-2" d="M110,280 Q130,220 95,150 T120,40" />
+                <path class="steam-path steam-layer-3" d="M90,280 Q70,200 105,130 T80,20" />
+              </svg>
+
+              <!-- Transparent Crystal Glass Cup Visual -->
+              <div class="coffee-cup-outer" title="Click to agitate coffee">
+                <div class="cup-rim"></div>
+                <div class="glass-reflection-left"></div>
+                <div class="glass-reflection-right"></div>
+
+                <!-- Liquid Interior with Rising Wave Surface & Expanding Ripples -->
+                <div class="liquid-volume">
+                  <div class="liquid-surface-wave">
+                    <div class="ripple-origin">
+                      <div class="ripple-ring ripple-1"></div>
+                      <div class="ripple-ring ripple-2"></div>
+                      <div class="ripple-ring ripple-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Cue -->
+      <div class="hero-scroll-cue" id="scrollCue">
+        <span>SCROLL TO BREW</span>
+        <div class="scroll-cue-arrow">↓</div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 6: COFFEE STORY SECTION ("EVERY CUP HAS A JOURNEY.")
+         ========================================================================== -->
+    <section class="story-section section-padding" id="story">
+      <div class="container">
+        <div class="story-grid">
+          
+          <!-- Overlapping Luxury Imagery -->
+          <div class="story-images-composition">
+            <div class="story-img-main">
+              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200&auto=format&fit=crop" alt="Artisan Barista Slow Pour Over" loading="lazy">
+            </div>
+            <div class="story-img-floating">
+              <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?q=80&w=800&auto=format&fit=crop" alt="Lush Shade-Grown Coffee Estate" loading="lazy">
+            </div>
+            
+            <div class="story-badge-card">
+              <div class="story-badge-icon">☕</div>
+              <div>
+                <div class="story-badge-num">100%</div>
+                <div class="story-badge-text">Indian Specialty Arabica</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Copy & Feature Highlights -->
+          <div class="story-content">
+            <span class="badge-tag">
+              <span class="badge-dot"></span>
+              OUR PHILOSOPHY
+            </span>
+
+            <h2 class="section-title">
+              EVERY CUP HAS A JOURNEY.
+            </h2>
+
+            <p class="story-lead-text">
+              Great coffee begins long before the first sip — with farmers, carefully sourced beans, thoughtful roasting and the craft of brewing.
+            </p>
+
+            <p class="section-subtitle">
+              We travel across India’s premier hill ranges — Biligirirangana, Chikmagalur, Shevaroy, and Araku — partnering directly with visionary estate growers who prioritize biodiversity, shade cultivation, and regenerative soil health.
+            </p>
+
+            <div class="story-features-list">
+              <div class="story-feature-item">
+                <div class="story-feature-title">Direct Trade Estates</div>
+                <div class="story-feature-desc">100% traceable coffee paying premium prices directly to generational coffee farmers.</div>
+              </div>
+              <div class="story-feature-item">
+                <div class="story-feature-title">Artisan Profiling</div>
+                <div class="story-feature-desc">Custom-tailored roasting curves crafted on vintage Diedrich drum roasters.</div>
+              </div>
+            </div>
+
+            <a href="#journey" class="btn btn-primary">
+              EXPLORE THE PROCESS
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 7: SCROLL-BASED COFFEE JOURNEY ("FROM BEAN TO BREW")
+         ========================================================================== -->
+    <section class="journey-section section-padding" id="journey">
+      <div class="container">
+        
+        <div class="journey-header">
+          <span class="badge-tag">
+            <span class="badge-dot"></span>
+            THE CRAFT TIMELINE
+          </span>
+          <h2 class="section-title">
+            FROM BEAN TO BREW
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Follow the meticulous multi-stage transformation from misty high-elevation plantations to your morning porcelain.
+          </p>
+        </div>
+
+        <!-- Progress Tracker Line with Traveling Coffee Bean -->
+        <div class="journey-progress-wrap" aria-hidden="true">
+          <div class="journey-progress-fill"></div>
+          <div class="journey-bean-tracker">☕</div>
+        </div>
+
+        <!-- Horizontal Scroll Cards Track -->
+        <div class="journey-horizontal-container">
+          <div class="journey-track">
+            
+            <!-- Stage 01: GROW -->
+            <article class="journey-card">
+              <div class="journey-card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?q=80&w=800&auto=format&fit=crop" alt="Shade Grown Plantation" loading="lazy">
+                <span class="journey-step-tag">01 GROW</span>
+              </div>
+              <div class="journey-card-body">
+                <h3 class="journey-step-title">High Altitude Cultivation</h3>
+                <p class="journey-card-desc">
+                  Grown at 1,200–1,650m beneath dense native tree canopies. Slower cherry maturation yields higher sugar density and floral aromatics.
+                </p>
+                <div class="journey-meta-tags">
+                  <span class="journey-meta-pill">Attikan & MS Estate</span>
+                  <span class="journey-meta-pill">Shade Grown</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Stage 02: HARVEST -->
+            <article class="journey-card">
+              <div class="journey-card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1524350876685-274059332603?q=80&w=800&auto=format&fit=crop" alt="Hand Picking Ripe Cherries" loading="lazy">
+                <span class="journey-step-tag">02 HARVEST</span>
+              </div>
+              <div class="journey-card-body">
+                <h3 class="journey-step-title">Selective Hand Picking</h3>
+                <p class="journey-card-desc">
+                  Only intensely ripe crimson cherries are hand-selected across multiple harvest passes, washed with mountain spring water and sun-dried on raised beds.
+                </p>
+                <div class="journey-meta-tags">
+                  <span class="journey-meta-pill">Brix Index 22+</span>
+                  <span class="journey-meta-pill">Washed & Natural</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Stage 03: ROAST -->
+            <article class="journey-card">
+              <div class="journey-card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1518832553480-cd0e625ed3e6?q=80&w=800&auto=format&fit=crop" alt="Precision Roasting in Diedrich Drum" loading="lazy">
+                <span class="journey-step-tag">03 ROAST</span>
+              </div>
+              <div class="journey-card-body">
+                <h3 class="journey-step-title">Small-Batch Profiling</h3>
+                <p class="journey-card-desc">
+                  Roasted fresh daily in micro-batches. Infrared heat control locks in the terroir, creating harmonious caramelization and nuanced acidity.
+                </p>
+                <div class="journey-meta-tags">
+                  <span class="journey-meta-pill">Diedrich Roasters</span>
+                  <span class="journey-meta-pill">Fresh Daily</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Stage 04: BREW -->
+            <article class="journey-card">
+              <div class="journey-card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop" alt="Artisanal Hand Brew Extraction" loading="lazy">
+                <span class="journey-step-tag">04 BREW</span>
+              </div>
+              <div class="journey-card-body">
+                <h3 class="journey-step-title">Ritualistic Extraction</h3>
+                <p class="journey-card-desc">
+                  Precisely calibrated water temperature (93.5°C), custom micron grind size, and delicate blooming create an unparalleled sensory cup.
+                </p>
+                <div class="journey-meta-tags">
+                  <span class="journey-meta-pill">V60 & Aeropress</span>
+                  <span class="journey-meta-pill">Peak Flavor</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 8: INTERACTIVE ROASTING SECTION ("FROM GREEN TO GOLDEN")
+         ========================================================================== -->
+    <section class="roasting-section section-padding" id="roasting">
+      <div class="container">
+        
+        <div class="roasting-grid">
+          
+          <!-- Roasting Chamber & Dynamic Heat Aura -->
+          <div class="roasting-visual-wrap">
+            <div class="roasting-chamber">
+              <div class="heat-aura" aria-hidden="true"></div>
+              
+              <!-- Procedural Bean SVG Vector Model -->
+              <div class="roast-bean-model">
+                <svg class="bean-svg-body" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Bean Outer Flesh -->
+                  <path class="bean-svg-path" d="M50,10 C75,10 92,35 90,70 C88,105 70,122 50,122 C30,122 12,105 10,70 C8,35 25,10 50,10 Z" fill="#3A241B" />
+                  <!-- Center Crease -->
+                  <path class="bean-crease-path" d="M50,18 Q58,45 46,75 T50,114" stroke="#211612" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Sensor Telemetry HUD -->
+            <div class="roast-telemetry">
+              <div class="telemetry-card">
+                <div class="telemetry-val telemetry-temp">218°C</div>
+                <div class="telemetry-label">Drum Temp</div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-val telemetry-time">12:30 MIN</div>
+                <div class="telemetry-label">Roast Time</div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-val telemetry-aroma" style="font-size: 0.95rem; line-height: 1.3;">Dark Chocolate & Fig</div>
+                <div class="telemetry-label">Aroma Profile</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roasting Controls & Sensory State Machine -->
+          <div class="roasting-controls-wrap">
+            <span class="badge-tag">
+              <span class="badge-dot"></span>
+              ROAST LABORATORY
+            </span>
+
+            <h2 class="section-title">
+              FROM GREEN TO GOLDEN.
+            </h2>
+
+            <!-- Stage Select Buttons -->
+            <div class="roasting-stage-nav">
+              <button class="roast-step-btn" data-stage="0">01 Green Bean</button>
+              <button class="roast-step-btn" data-stage="1">02 Light Roast</button>
+              <button class="roast-step-btn active" data-stage="2">03 Signature Roast</button>
+              <button class="roast-step-btn" data-stage="3">04 Ground Coffee</button>
+            </div>
+
+            <!-- Dynamic Info Description -->
+            <h3 class="roast-stage-title font-serif" style="font-size: 1.5rem; margin-bottom: 0.75rem; color: var(--color-coffee-deep);">
+              Signature Medium-Dark Roast
+            </h3>
+            
+            <p class="roast-stage-desc section-subtitle" style="margin-bottom: 2rem;">
+              Blue Tokai’s signature profile. Essential coffee oils emerge to the surface, delivering deep dark chocolate sweetness with toasted almond undertones.
+            </p>
+
+            <!-- Drag Slider -->
+            <div class="roast-slider-wrap">
+              <label for="roastSlider" style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--color-coffee-deep);">
+                <span>Drag to Roast</span>
+                <span>Stage Progression</span>
+              </label>
+              <input type="range" min="0" max="3" value="2" step="1" class="roast-slider" id="roastSlider" aria-label="Roasting stage range slider">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 9: COFFEE MENU
+         ========================================================================== -->
+    <section class="menu-section section-padding" id="menu">
+      <div class="container">
+        
+        <div class="menu-header-wrap">
+          <span class="badge-tag">
+            <span class="badge-dot"></span>
+            ARTISANAL SELECTION
+          </span>
+          <h2 class="section-title">
+            THE SPECIALTY MENU
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Handcrafted espresso beverages, pour-over single origins, 18-hour slow cold brews, and oven-fresh bakery pairings.
+          </p>
+
+          <!-- Category Filter Tabs -->
+          <div class="menu-category-tabs">
+            <button class="menu-tab-btn active" data-category="all">ALL</button>
+            <button class="menu-tab-btn" data-category="espresso">ESPRESSO</button>
+            <button class="menu-tab-btn" data-category="filter">FILTER</button>
+            <button class="menu-tab-btn" data-category="cold-brew">COLD BREW</button>
+            <button class="menu-tab-btn" data-category="matcha">MATCHA</button>
+            <button class="menu-tab-btn" data-category="food">BAKERY & FOOD</button>
+          </div>
+        </div>
+
+        <!-- Menu Cards Grid (Light Blue & Cream Alternating) -->
+        <div class="menu-cards-grid">
+          
+          <!-- Item 1: Flat White -->
+          <div class="menu-item-card card-cream" data-category="espresso">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=800&auto=format&fit=crop" alt="Artisan Flat White" loading="lazy">
+              <span class="menu-price-tag">₹240</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">Signature Flat White</h3>
+              <p class="menu-item-desc">Double ristretto extracted from Attikan Estate paired with silky micro-textured steamed whole milk.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Chocolate · Caramel · Velvet</span>
+                <button class="menu-add-btn" aria-label="Add Flat White to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: V60 Pour Over -->
+          <div class="menu-item-card card-blue" data-category="filter">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop" alt="V60 Pour Over Drip" loading="lazy">
+              <span class="menu-price-tag">₹270</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">Single Estate V60 Pour Over</h3>
+              <p class="menu-item-desc">Hand-poured slow extraction highlighting delicate citrus notes, jasmine aroma, and a clean tea-like finish.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Bergamot · Peach · Bright</span>
+                <button class="menu-add-btn" aria-label="Add Pour Over to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Classic 18hr Cold Brew -->
+          <div class="menu-item-card card-cream" data-category="cold-brew">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=800&auto=format&fit=crop" alt="Cold Brew Bottle on Ice" loading="lazy">
+              <span class="menu-price-tag">₹260</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">18-Hour Steeped Cold Brew</h3>
+              <p class="menu-item-desc">Slow cold-water steeped for zero bitterness, ultra-smooth mouthfeel, and deep dark cacao sweetness.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Zero Acidity · Cacao · Silky</span>
+                <button class="menu-add-btn" aria-label="Add Cold Brew to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: Uji Ceremonial Matcha -->
+          <div class="menu-item-card card-blue" data-category="matcha">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=800&auto=format&fit=crop" alt="Ceremonial Matcha Latte" loading="lazy">
+              <span class="menu-price-tag">₹290</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">Ceremonial Uji Matcha Latte</h3>
+              <p class="menu-item-desc">First-harvest stone-ground Japanese matcha whisked with oat milk and subtle vanilla blossom nectar.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Earthy · Umami · Antioxidant</span>
+                <button class="menu-add-btn" aria-label="Add Matcha to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: Sourdough Butter Croissant -->
+          <div class="menu-item-card card-cream" data-category="food">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop" alt="Flaky Sourdough Croissant" loading="lazy">
+              <span class="menu-price-tag">₹195</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">Artisan French Butter Croissant</h3>
+              <p class="menu-item-desc">72-hour slow fermented sourdough pastry layered with Normandy butter and baked golden crisp every morning.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Flaky · Golden · Buttery</span>
+                <button class="menu-add-btn" aria-label="Add Croissant to order">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6: Smoked Cream Cheese Bagel -->
+          <div class="menu-item-card card-blue" data-category="food">
+            <div class="menu-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=800&auto=format&fit=crop" alt="Artisan Toasted Bagel" loading="lazy">
+              <span class="menu-price-tag">₹280</span>
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-item-title">Everything Sourdough Bagel</h3>
+              <p class="menu-item-desc">Boiled and baked in-house with toasted sesame, poppy seeds, sea salt flakes, and whipped herb cream cheese.</p>
+              <div class="menu-card-footer">
+                <span class="menu-tags-list">Crisp Crust · Chewy · Savory</span>
+                <button class="menu-add-btn" aria-label="Add Bagel to order">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 10: FEATURED COFFEE ("MEET YOUR MORNING RITUAL")
+         ========================================================================== -->
+    <section class="featured-section section-padding" id="featured">
+      <div class="container">
+        
+        <div class="featured-grid">
+          
+          <!-- Visual with Steam Overlay -->
+          <div class="featured-visual-box">
+            <div class="featured-img-container">
+              <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=1200&auto=format&fit=crop" alt="Attikan Estate Specialty Bag and Pour Over" loading="lazy">
+            </div>
+
+            <!-- Gentle Steam Rising from Cup -->
+            <svg class="featured-steam" viewBox="0 0 100 150" aria-hidden="true">
+              <path class="steam-path steam-layer-1" d="M50,140 Q40,90 60,50 T45,10" />
+              <path class="steam-path steam-layer-2" d="M60,140 Q75,100 50,60 T65,15" />
+            </svg>
+          </div>
+
+          <!-- Featured Coffee Details -->
+          <div class="featured-info-card">
+            <span class="badge-tag">
+              <span class="badge-dot"></span>
+              ESTATE SPOTLIGHT
+            </span>
+
+            <h2 class="section-title featured-title">
+              MEET YOUR MORNING RITUAL.
+            </h2>
+
+            <p class="section-subtitle featured-desc">
+              Attikan Estate is our most beloved signature single-origin Arabica. Nestled high in the Biligirirangana Hills of Karnataka, this coffee brings comfort, depth, and sweet sophistication.
+            </p>
+
+            <div class="tasting-notes-row">
+              <span class="tasting-pill">Dark Chocolate</span>
+              <span class="tasting-pill">Roasted Almond</span>
+              <span class="tasting-pill">Dried Fig</span>
+              <span class="tasting-pill">Caramelized Walnut</span>
+            </div>
+
+            <div class="estate-metrics-grid">
+              <div class="estate-metric-item">
+                <div class="metric-label">Origin & Elevation</div>
+                <div class="metric-value">B.R. Hills, Karnataka · 1,650m</div>
+              </div>
+              <div class="estate-metric-item">
+                <div class="metric-label">Roast Level</div>
+                <div class="metric-value">Medium-Dark (Full Body)</div>
+              </div>
+              <div class="estate-metric-item">
+                <div class="metric-label">Processing</div>
+                <div class="metric-value">Washed & Slow Sun Dried</div>
+              </div>
+              <div class="estate-metric-item">
+                <div class="metric-label">Fresh Bag Price</div>
+                <div class="metric-value featured-price">₹550 / 250g</div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-quick-order">
+              EXPLORE THIS COFFEE →
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 11: COLD COFFEE SECTION ("COOLER. SMOOTHER.")
+         ========================================================================== -->
+    <section class="cold-coffee-section section-padding" id="cold-coffee">
+      <div class="container">
+        
+        <div class="cold-coffee-grid">
+          
+          <!-- Text & Flavor Selector -->
+          <div class="cold-coffee-content">
+            <span class="badge-tag">
+              <span class="badge-dot"></span>
+              SLOW CHILL BREWING
+            </span>
+
+            <h2 class="section-title">
+              COOLER. SMOOTHER.
+            </h2>
+
+            <p class="section-subtitle">
+              Brewed without heat for over 18 hours using triple-filtered mountain water. Gentle extraction preserves all subtle fruit notes while eliminating harsh acidity.
+            </p>
+
+            <div class="cold-flavor-toggles">
+              <div class="flavor-row active" data-flavor="classic">
+                <div>
+                  <h4 style="font-weight: 700; font-size: 1rem; color: var(--color-coffee-deep);">Classic 18-Hour Cold Brew</h4>
+                  <p style="font-size: 0.8rem; color: rgba(58,36,27,0.7);">Pure black cold brew served over crystal clear hand-carved ice.</p>
+                </div>
+                <span style="font-weight: 700; color: var(--color-caramel);">₹240</span>
+              </div>
+
+              <div class="flavor-row" data-flavor="tonic">
+                <div>
+                  <h4 style="font-weight: 700; font-size: 1rem; color: var(--color-coffee-deep);">Espresso Cold Tonic</h4>
+                  <p style="font-size: 0.8rem; color: rgba(58,36,27,0.7);">Artisanal botanical tonic water charged with an espresso float & orange peel.</p>
+                </div>
+                <span style="font-weight: 700; color: var(--color-caramel);">₹280</span>
+              </div>
+
+              <div class="flavor-row" data-flavor="nitro">
+                <div>
+                  <h4 style="font-weight: 700; font-size: 1rem; color: var(--color-coffee-deep);">Cascara Nitrogen Fizz</h4>
+                  <p style="font-size: 0.8rem; color: rgba(58,36,27,0.7);">Nitrogen-infused coffee cherry tea with velvety Guinness-style foam head.</p>
+                </div>
+                <span style="font-weight: 700; color: var(--color-caramel);">₹310</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Cold Glass Stage (Floating Ice + Condensation Drops) -->
+          <div class="cold-glass-stage" id="coldGlassStage">
+            <div class="cold-tumbler">
+              
+              <!-- Floating Bobbing Ice Cubes -->
+              <div class="ice-cube ice-1"></div>
+              <div class="ice-cube ice-2"></div>
+              <div class="ice-cube ice-3"></div>
+
+              <!-- Running Condensation Drops -->
+              <div class="condensation-drops">
+                <div class="cond-drop cond-1"></div>
+                <div class="cond-drop cond-2"></div>
+                <div class="cond-drop cond-3"></div>
+              </div>
+
+              <!-- Cold Coffee Gradient Fluid -->
+              <div class="cold-coffee-liquid"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 12: CAFÉ EXPERIENCE ("YOUR NEXT CUP IS CLOSER THAN YOU THINK.")
+         ========================================================================== -->
+    <section class="cafe-section section-padding" id="cafes">
+      <div class="container">
+        
+        <div class="cafe-grid">
+          
+          <!-- Café Details & Location Switcher -->
+          <div class="cafe-details-card">
+            <span class="badge-tag">
+              <span class="badge-dot"></span>
+              OUR NEIGHBORHOOD CAFÉS
+            </span>
+
+            <h2 class="section-title" style="font-size: 2rem;">
+              YOUR NEXT CUP IS CLOSER THAN YOU THINK.
+            </h2>
+
+            <!-- Location Tabs -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+              <button class="btn btn-secondary btn-sm loc-tab-btn active" data-location="goregaon">Goregaon East (Mumbai)</button>
+              <button class="btn btn-secondary btn-sm loc-tab-btn" data-location="bandra">Bandra West (Mumbai)</button>
+              <button class="btn btn-secondary btn-sm loc-tab-btn" data-location="indiranagar">Indiranagar (Bengaluru)</button>
+              <button class="btn btn-secondary btn-sm loc-tab-btn" data-location="connaught">Connaught Place (Delhi)</button>
+            </div>
+
+            <h3 class="cafe-loc-title">Blue Tokai — Goregaon East</h3>
+            <p class="cafe-address">
+              Unit 4, Ground Floor, Nirlon Knowledge Park, Western Express Hwy, Goregaon East, Mumbai 400063
+            </p>
+
+            <div class="cafe-hours-box">
+              <span style="font-size: 1.25rem;">🕒</span>
+              <div>
+                <strong style="font-size: 0.85rem; color: var(--color-coffee-deep);">Opening Hours</strong>
+                <div class="cafe-hours-text" style="font-size: 0.82rem; color: rgba(58,36,27,0.75);">Mon – Sun: 7:30 AM – 11:00 PM</div>
+              </div>
+            </div>
+
+            <div class="cafe-amenities">
+              <span class="amenity-tag">Pet Friendly</span>
+              <span class="amenity-tag">Slow Pour-Over Bar</span>
+              <span class="amenity-tag">Artisan Sourdough Bakery</span>
+              <span class="amenity-tag">Gigabit WiFi</span>
+              <span class="amenity-tag">Outdoor Garden Seating</span>
+            </div>
+
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-primary">
+              GET DIRECTIONS →
+            </a>
+          </div>
+
+          <!-- Stylized Minimal Map with Pulsing Beacon Radar -->
+          <div class="cafe-map-container">
+            <div class="minimal-map-canvas">
+              
+              <!-- Map Decorative Grid & Contour Lines -->
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.15;">
+                <defs>
+                  <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFF8EC" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#mapGrid)" />
+                <path d="M-50,200 Q200,80 500,280 T900,120" stroke="#B98252" stroke-width="2" fill="none"/>
+                <path d="M50,-50 Q280,300 450,550" stroke="#B98252" stroke-width="1.5" fill="none"/>
+              </svg>
+
+              <!-- Radar Animated Location Pin -->
+              <div class="radar-pin-wrap" id="radarPin">
+                <div class="radar-beacon"></div>
+                <div class="radar-beacon radar-beacon-2"></div>
+                <div class="map-pin-core"></div>
+                <div class="map-pin-label">BLUE TOKAI</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 13: CUSTOMER REVIEWS ("GOOD COFFEE. GOOD STORIES.")
+         ========================================================================== -->
+    <section class="reviews-section section-padding" id="reviews">
+      <div class="container">
+        
+        <div style="text-align: center; max-width: 600px; margin: 0 auto var(--space-lg) auto;">
+          <span class="badge-tag">
+            <span class="badge-dot"></span>
+            COMMUNITY & STORIES
+          </span>
+          <h2 class="section-title">
+            GOOD COFFEE. GOOD STORIES.
+          </h2>
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Loved by passionate morning rituals, neighborhood coffee nerds, and specialty coffee critics across the world.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “Attikan Estate poured over ice has redefined my entire morning routine. The delicate balance of dark chocolate and fig is consistently world-class.”
+            </p>
+            <div class="reviewer-meta">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Reviewer Aisha" class="reviewer-avatar" loading="lazy">
+              <div>
+                <div class="reviewer-name">Aisha Sharma</div>
+                <div class="reviewer-tag">Specialty Brew Enthusiast · Mumbai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “The Goregaon café atmosphere is unbeatable. You can literally smell the beans being freshly roasted while enjoying an exceptional flat white.”
+            </p>
+            <div class="reviewer-meta">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Reviewer Rohan" class="reviewer-avatar" loading="lazy">
+              <div>
+                <div class="reviewer-name">Rohan Mehta</div>
+                <div class="reviewer-tag">Architect & Regular · Goregaon East</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-quote">
+              “Blue Tokai brought transparency and single-origin excellence to India. The 18-hour cold brew on tap is unmatched anywhere else in the city.”
+            </p>
+            <div class="reviewer-meta">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="Reviewer Priya" class="reviewer-avatar" loading="lazy">
+              <div>
+                <div class="reviewer-name">Priya Nair</div>
+                <div class="reviewer-tag">Food & Coffee Critic · Bengaluru</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 14: COFFEE GALLERY
+         ========================================================================== -->
+    <section class="gallery-section section-padding" id="gallery">
+      <div class="container">
+        
+        <div style="text-align: center; max-width: 600px; margin: 0 auto var(--space-md) auto;">
+          <span class="badge-tag">
+            <span class="badge-dot"></span>
+            VISUAL ARCHIVE
+          </span>
+          <h2 class="section-title">
+            MOMENTS IN THE ROASTERY
+          </h2>
+        </div>
+
+        <div class="gallery-grid">
+          
+          <div class="gallery-item gallery-item-1" data-index="0" data-title="Filter Pour-Over Extraction" data-caption="Precision slow pour-over extraction highlighting floral Chikmagalur and Ethiopian single-origin flavor profiles.">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop" alt="Filter Pour Over Extraction" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-badge">EXPLORE</span></div>
+          </div>
+
+          <div class="gallery-item gallery-item-2" data-index="1" data-title="Artisan Microfoam Latte Art" data-caption="Silky steamed microfoam poured gracefully over fresh double-shot espresso in warm handcrafted ceramic ware.">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Heart Latte Art Pour" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-badge">EXPLORE</span></div>
+          </div>
+
+          <div class="gallery-item gallery-item-3" data-index="2" data-title="Fresh Roasted Arabica Beans" data-caption="Single-estate green Arabica beans freshly drum-roasted to a balanced medium-city profile in our micro-roastery.">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop" alt="Fresh Roasted Beans Scoop" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-badge">EXPLORE</span></div>
+          </div>
+
+          <div class="gallery-item gallery-item-4" data-index="3" data-title="Naked Portafilter Extraction" data-caption="Golden hazelnut crema forming at 9 bar pressure from our custom espresso group head.">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=1200&auto=format&fit=crop" alt="Espresso Extraction" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-badge">EXPLORE</span></div>
+          </div>
+
+          <div class="gallery-item gallery-item-5" data-index="4" data-title="Roastery Sanctuary Atmosphere" data-caption="Warm timber textures, calm morning sunlight, and the intoxicating scent of freshly brewed coffee at Blue Tokai.">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="Aesthetic Scandinavian Cafe Interior" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-badge">EXPLORE</span></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 15: FINAL CINEMATIC COFFEE SECTION ("TAKE A MOMENT. TAKE A SIP.")
+         ========================================================================== -->
+    <section class="finale-section" id="finale">
+      <div class="finale-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="finale-content">
+          
+          <!-- Cinematic Cup Simulation (Deep Espresso Stage) -->
+          <div class="finale-cup-stage">
+            <div class="finale-cup-glass">
+              <div class="finale-pour-stream"></div>
+              <div class="finale-liquid"></div>
+            </div>
+          </div>
+
+          <span class="badge-tag" style="background: rgba(255, 248, 236, 0.1); border-color: rgba(255, 248, 236, 0.2); color: var(--color-cream); margin-bottom: 1.5rem;">
+            <span class="badge-dot" style="background: var(--color-caramel); box-shadow: 0 0 10px var(--color-caramel);"></span>
+            THE FINAL SIP
+          </span>
+
+          <h2 class="finale-heading">
+            TAKE A MOMENT.<br>
+            TAKE A SIP.
+          </h2>
+
+          <p class="finale-subtitle">
+            Your next cup is waiting. Find your nearest café or order freshly roasted beans straight to your doorstep.
+          </p>
+
+          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center;">
+            <a href="#cafes" class="btn btn-cream">
+              FIND A CAFÉ →
+            </a>
+            <button class="btn btn-secondary btn-quick-order" style="border-color: var(--color-cream); color: var(--color-cream);">
+              ORDER FRESH BEANS
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Section 16: FOOTER
+         ========================================================================== -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        
+        <div class="footer-grid">
+          
+          <!-- Col 1: Brand & Tagline -->
+          <div>
+            <div class="footer-brand-huge">BLUE TOKAI</div>
+            <div class="footer-submark">COFFEE ROASTERS</div>
+            <p class="footer-tagline">
+              BREWING BETTER MOMENTS. Sourced with honor from India's finest coffee plantations.
+            </p>
+          </div>
+
+          <!-- Col 2: Navigation Links -->
+          <div>
+            <div class="footer-col-title">EXPLORE</div>
+            <ul class="footer-links">
+              <li><a href="#story" class="footer-link">Our Story</a></li>
+              <li><a href="#journey" class="footer-link">Our Coffee</a></li>
+              <li><a href="#roasting" class="footer-link">Roast Process</a></li>
+              <li><a href="#menu" class="footer-link">Café Menu</a></li>
+              <li><a href="#cafes" class="footer-link">All Cafés</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Social & Connect -->
+          <div>
+            <div class="footer-col-title">CONNECT</div>
+            <ul class="footer-links">
+              <li><a href="https://instagram.com" target="_blank" rel="noopener" class="footer-link">Instagram</a></li>
+              <li><a href="https://facebook.com" target="_blank" rel="noopener" class="footer-link">Facebook</a></li>
+              <li><a href="https://twitter.com" target="_blank" rel="noopener" class="footer-link">X / Twitter</a></li>
+              <li><a href="https://youtube.com" target="_blank" rel="noopener" class="footer-link">YouTube Brew Lab</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Newsletter -->
+          <div>
+            <div class="footer-col-title">COFFEE CLUB</div>
+            <p style="font-size: 0.85rem; color: rgba(255,248,236,0.7); margin-bottom: 1rem;">
+              Subscribe for exclusive single-origin estate drops, brewing guides, and invitations to cupping sessions.
+            </p>
+            <form class="newsletter-form">
+              <div class="newsletter-input-wrap">
+                <input type="email" placeholder="Enter your email" class="newsletter-input" required aria-label="Email for newsletter">
+                <button type="submit" class="newsletter-btn">JOIN</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom">
+          <div>
+            © 2026 BLUE TOKAI COFFEE ROASTERS. ALL RIGHTS RESERVED.
+          </div>
+          <div>
+            <span class="footer-concept-badge">Unofficial Concept Redesign · Morning Blue × Roasted Coffee</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       Interactive Quick Tasting / Order Drawer Modal
+       ========================================================================== -->
+  <div class="order-drawer-backdrop" id="orderDrawerBackdrop" aria-hidden="true"></div>
+  <div class="order-drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    
+    <div class="drawer-header">
+      <h3 id="drawerTitle" class="font-serif" style="font-size: 1.4rem; color: var(--color-coffee-deep);">Customize Your Brew</h3>
+      <button class="drawer-close" aria-label="Close customize drawer">✕</button>
+    </div>
+
+    <div style="margin-bottom: 1.5rem; text-align: center;">
+      <h4 class="drawer-item-title font-serif" style="font-size: 1.6rem; color: var(--color-coffee-deep); margin-bottom: 0.35rem;">
+        Attikan Estate Specialty Roast
+      </h4>
+      <div class="drawer-item-price" style="font-size: 1.25rem; font-weight: 700; color: var(--color-caramel);">
+        ₹550
+      </div>
+      <p class="drawer-item-desc" style="font-size: 0.85rem; color: rgba(58,36,27,0.7); margin-top: 0.5rem;">
+        Specialty Arabica single-origin roasted fresh to order.
+      </p>
+    </div>
+
+    <!-- Selection 1: Grind Type -->
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-coffee-deep); margin-bottom: 0.65rem;">
+        Select Grind Size:
+      </label>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+        <button class="drawer-option-pill active" style="padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--color-coffee-deep); background: var(--color-coffee-deep); color: var(--color-cream); font-size: 0.75rem; font-weight: 700;">Whole Bean</button>
+        <button class="drawer-option-pill" style="padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-coffee-subtle); background: #FFF; color: var(--color-coffee-deep); font-size: 0.75rem; font-weight: 700;">French Press</button>
+        <button class="drawer-option-pill" style="padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-coffee-subtle); background: #FFF; color: var(--color-coffee-deep); font-size: 0.75rem; font-weight: 700;">Pour Over / V60</button>
+        <button class="drawer-option-pill" style="padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-coffee-subtle); background: #FFF; color: var(--color-coffee-deep); font-size: 0.75rem; font-weight: 700;">Espresso Machine</button>
+      </div>
+    </div>
+
+    <!-- Selection 2: Pack Size -->
+    <div style="margin-bottom: 2rem;">
+      <label style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-coffee-deep); margin-bottom: 0.65rem;">
+        Package Weight:
+      </label>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="drawer-option-pill active" style="flex: 1; padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--color-coffee-deep); background: var(--color-coffee-deep); color: var(--color-cream); font-size: 0.75rem; font-weight: 700;">250g</button>
+        <button class="drawer-option-pill" style="flex: 1; padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-coffee-subtle); background: #FFF; color: var(--color-coffee-deep); font-size: 0.75rem; font-weight: 700;">500g</button>
+        <button class="drawer-option-pill" style="flex: 1; padding: 0.6rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-coffee-subtle); background: #FFF; color: var(--color-coffee-deep); font-size: 0.75rem; font-weight: 700;">1 Kg</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary drawer-confirm-btn" style="width: 100%; padding: 1rem;">
+      ADD TO TASTING FLIGHT
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+       Interactive Gallery Lightbox Modal
+       ========================================================================== -->
+  <div class="gallery-lightbox-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image Gallery Lightbox">
+    <div class="lightbox-dialog">
+      <button class="lightbox-close-btn" id="lightboxClose" aria-label="Close Lightbox">✕</button>
+      <button class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrev" aria-label="Previous Image">❮</button>
+      <button class="lightbox-nav-btn lightbox-next-btn" id="lightboxNext" aria-label="Next Image">❯</button>
+      
+      <div class="lightbox-content">
+        <div class="lightbox-img-wrapper">
+          <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        </div>
+        <div class="lightbox-meta">
+          <div class="lightbox-meta-top">
+            <span class="lightbox-count" id="lightboxCount">1 / 5</span>
+            <span class="lightbox-tag">BLUE TOKAI VISUAL ARCHIVE</span>
+          </div>
+          <h3 class="lightbox-title font-serif" id="lightboxTitle"></h3>
+          <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Third-Party Libraries: GSAP, ScrollTrigger & Lenis Smooth Scroll
+       ========================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Modular Scripts -->
+  <script src="js/coffee-engine.js"></script>
+  <script src="js/roasting-module.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

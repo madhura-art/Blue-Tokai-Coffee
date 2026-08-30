@@ -1,0 +1,510 @@
+/* ==========================================================================
+   BLUE TOKAI COFFEE ROASTERS - Hero Coffee Pouring & Steam Physics
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #DCEFF4 0%, #B9DCE8 65%, #A8CFDC 100%);
+  overflow: hidden;
+  padding-top: 6rem;
+  padding-bottom: 3rem;
+}
+
+/* Dynamic Ambient Background Shimmer */
+.hero-ambient-bg {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle at 65% 30%, rgba(255, 248, 236, 0.45) 0%, transparent 50%),
+              radial-gradient(circle at 30% 70%, rgba(185, 220, 232, 0.6) 0%, transparent 60%);
+  filter: blur(40px);
+  animation: ambientFloat 14s infinite ease-in-out alternate;
+  pointer-events: none;
+  z-index: var(--z-base);
+}
+
+@keyframes ambientFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-3%, 2%) scale(1.05); }
+  100% { transform: translate(3%, -2%) scale(0.98); }
+}
+
+/* Floating Coffee Bean Parallax Elements */
+.floating-beans-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-particles);
+  overflow: hidden;
+}
+
+.float-bean {
+  position: absolute;
+  opacity: 0.85;
+  filter: drop-shadow(0 10px 18px rgba(58, 36, 27, 0.18));
+  will-change: transform;
+}
+
+.bean-1 { top: 18%; left: 8%; width: 44px; animation: floatSpin1 12s infinite ease-in-out; }
+.bean-2 { top: 72%; left: 14%; width: 36px; animation: floatSpin2 10s infinite ease-in-out 1s; }
+.bean-3 { top: 22%; right: 10%; width: 52px; animation: floatSpin1 14s infinite ease-in-out 2s; }
+.bean-4 { top: 68%; right: 12%; width: 40px; animation: floatSpin2 11s infinite ease-in-out 0.5s; }
+.bean-5 { top: 82%; left: 45%; width: 32px; animation: floatSpin1 16s infinite ease-in-out 3s; }
+
+@keyframes floatSpin1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(18deg); }
+}
+
+@keyframes floatSpin2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(-16deg); }
+}
+
+/* Hero Content Grid Layout */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+}
+
+.hero-text-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-badge-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  line-height: 1.04;
+  color: var(--color-espresso);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.hero-headline span.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-description {
+  font-size: var(--text-lg);
+  color: rgba(58, 36, 27, 0.85);
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* Scroll To Brew Down Indicator */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-coffee-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  z-index: var(--z-content);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.scroll-cue-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 36, 27, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounceCue 2s infinite ease-in-out;
+}
+
+@keyframes bounceCue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ==========================================================================
+   CINEMATIC COFFEE POURING & STEAM SIMULATOR (Hero Visual)
+   ========================================================================== */
+.hero-visual-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  perspective: 1200px;
+}
+
+.coffee-rig-container {
+  position: relative;
+  width: 380px;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Ambient Base Shadow & Light Platform */
+.cup-platform-glow {
+  position: absolute;
+  bottom: 12px;
+  width: 260px;
+  height: 42px;
+  background: radial-gradient(ellipse at center, rgba(58, 36, 27, 0.35) 0%, rgba(58, 36, 27, 0.05) 60%, transparent 80%);
+  border-radius: 50%;
+  filter: blur(8px);
+  z-index: 1;
+}
+
+/* Steam System (Procedural 3-Tier Layered Steam Waves) */
+.steam-generator {
+  position: absolute;
+  bottom: 180px;
+  width: 180px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 20;
+  overflow: visible;
+}
+
+.steam-path {
+  fill: none;
+  stroke: url(#steamGrad);
+  stroke-linecap: round;
+  filter: blur(6px);
+  opacity: 0.6;
+}
+
+.steam-layer-1 {
+  stroke-width: 28px;
+  animation: steamRise1 4.5s infinite linear;
+  transform-origin: center bottom;
+}
+
+.steam-layer-2 {
+  stroke-width: 22px;
+  animation: steamRise2 5.5s infinite linear 1.2s;
+  transform-origin: center bottom;
+  opacity: 0.45;
+}
+
+.steam-layer-3 {
+  stroke-width: 32px;
+  animation: steamRise3 6s infinite linear 2.5s;
+  transform-origin: center bottom;
+  opacity: 0.35;
+}
+
+@keyframes steamRise1 {
+  0% {
+    transform: translateY(30px) scale(0.6) skewX(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+    transform: translateY(-20px) scale(0.85) skewX(4deg);
+  }
+  70% {
+    opacity: 0.4;
+    transform: translateY(-90px) scale(1.15) skewX(-6deg);
+  }
+  100% {
+    transform: translateY(-160px) scale(1.4) skewX(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRise2 {
+  0% {
+    transform: translateY(30px) scale(0.5) skewX(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+    transform: translateY(-25px) scale(0.8) skewX(-5deg);
+  }
+  75% {
+    opacity: 0.35;
+    transform: translateY(-100px) scale(1.2) skewX(6deg);
+  }
+  100% {
+    transform: translateY(-170px) scale(1.5) skewX(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRise3 {
+  0% {
+    transform: translateY(30px) scale(0.7) skewX(2deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+    transform: translateY(-35px) scale(0.95) skewX(5deg);
+  }
+  80% {
+    opacity: 0.25;
+    transform: translateY(-110px) scale(1.3) skewX(-3deg);
+  }
+  100% {
+    transform: translateY(-180px) scale(1.6) skewX(3deg);
+    opacity: 0;
+  }
+}
+
+/* Continuous Coffee Pouring Stream */
+.pouring-stream-wrap {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 280px;
+  z-index: 15;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.coffee-stream {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, 
+    rgba(33, 22, 18, 0.95) 0%, 
+    rgba(185, 130, 82, 0.9) 35%, 
+    rgba(212, 163, 115, 0.95) 50%, 
+    rgba(185, 130, 82, 0.9) 65%, 
+    rgba(33, 22, 18, 0.95) 100%);
+  border-radius: 7px;
+  box-shadow: 0 0 12px rgba(185, 130, 82, 0.4), inset 0 0 4px rgba(255, 255, 255, 0.3);
+  animation: streamFlow 0.6s infinite linear, streamWobble 3s infinite ease-in-out;
+  transform-origin: top center;
+}
+
+@keyframes streamFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+@keyframes streamWobble {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  33% { transform: scaleX(0.92) rotate(0.4deg); }
+  66% { transform: scaleX(1.06) rotate(-0.4deg); }
+}
+
+/* Splash Droplets at Contact Point */
+.splash-droplets {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 40px;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.droplet {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #B98252;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(185, 130, 82, 0.6);
+  opacity: 0;
+}
+
+.droplet-1 { left: 20%; animation: splashUp1 1.8s infinite ease-out; }
+.droplet-2 { left: 75%; animation: splashUp2 2.1s infinite ease-out 0.4s; }
+.droplet-3 { left: 45%; animation: splashUp3 1.5s infinite ease-out 0.9s; }
+
+@keyframes splashUp1 {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  30% { opacity: 0.8; transform: translate(-18px, -24px) scale(1); }
+  100% { opacity: 0; transform: translate(-30px, -8px) scale(0.3); }
+}
+
+@keyframes splashUp2 {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  30% { opacity: 0.8; transform: translate(20px, -28px) scale(1); }
+  100% { opacity: 0; transform: translate(32px, -10px) scale(0.3); }
+}
+
+@keyframes splashUp3 {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  30% { opacity: 0.9; transform: translate(0, -32px) scale(1.1); }
+  100% { opacity: 0; transform: translate(2px, -6px) scale(0.2); }
+}
+
+/* Transparent Crystal Glass Coffee Cup */
+.coffee-cup-outer {
+  position: relative;
+  width: 250px;
+  height: 290px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(220, 239, 244, 0.22) 50%, rgba(255, 255, 255, 0.35) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-top: none;
+  border-radius: 0 0 54px 54px;
+  box-shadow: 
+    0 24px 60px rgba(58, 36, 27, 0.15),
+    inset 0 0 25px rgba(255, 255, 255, 0.45),
+    inset 0 -15px 30px rgba(58, 36, 27, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Glass Cup Lip & Top Rim */
+.cup-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6);
+  z-index: 12;
+}
+
+/* Specular Light Reflection Streaks on Glass */
+.glass-reflection-left {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+  width: 10px;
+  height: 82%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.1) 80%, transparent 100%);
+  border-radius: var(--radius-pill);
+  filter: blur(1.5px);
+  z-index: 14;
+  pointer-events: none;
+}
+
+.glass-reflection-right {
+  position: absolute;
+  top: 25px;
+  right: 18px;
+  width: 6px;
+  height: 65%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+  border-radius: var(--radius-pill);
+  filter: blur(1px);
+  z-index: 14;
+  pointer-events: none;
+}
+
+/* Rising Liquid Volume Inside the Cup */
+.liquid-volume {
+  position: relative;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(180deg, 
+    #5A3728 0%, 
+    #3A241B 30%, 
+    #211612 100%);
+  border-radius: 0 0 52px 52px;
+  box-shadow: inset 0 8px 24px rgba(185, 130, 82, 0.4), inset 0 -10px 20px rgba(0, 0, 0, 0.5);
+  transition: height 0.5s ease-out;
+  overflow: visible;
+}
+
+/* Surface Wave Crest */
+.liquid-surface-wave {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(212, 163, 115, 0.95) 0%, rgba(185, 130, 82, 0.85) 45%, #3A241B 80%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(212, 163, 115, 0.45);
+  animation: surfaceShimmer 2.4s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes surfaceShimmer {
+  0%, 100% { transform: scaleY(1); opacity: 0.95; }
+  50% { transform: scaleY(1.18); opacity: 1; }
+}
+
+/* Expanding Circular Ripples */
+.ripple-origin {
+  position: relative;
+  width: 80px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-ring {
+  position: absolute;
+  border: 1.5px solid rgba(255, 235, 205, 0.7);
+  border-radius: 50%;
+  animation: rippleExpand 2s infinite cubic-bezier(0.2, 0.8, 0.4, 1);
+  opacity: 0;
+}
+
+.ripple-1 { width: 15px; height: 6px; animation-delay: 0s; }
+.ripple-2 { width: 15px; height: 6px; animation-delay: 0.65s; }
+.ripple-3 { width: 15px; height: 6px; animation-delay: 1.3s; }
+
+@keyframes rippleExpand {
+  0% {
+    width: 8px;
+    height: 4px;
+    opacity: 0.9;
+    border-color: rgba(255, 240, 220, 0.85);
+  }
+  60% {
+    opacity: 0.4;
+    border-color: rgba(212, 163, 115, 0.6);
+  }
+  100% {
+    width: 76px;
+    height: 20px;
+    opacity: 0;
+    border-color: rgba(185, 130, 82, 0);
+  }
+}
